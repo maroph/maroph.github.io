@@ -1,5 +1,8 @@
 # Deploy Zensical site data to GitHub Page
-# 14-NOV-2026
+# Source: https://github.com/maroph/zensical_sample/blob/main/.github/workflows/docs.yml
+# 17-DEC-2026
+#
+# actions/checkout : add fetch-depth: 0 if you use the git-revision-date-localized plugin
 name: Documentation
 on:
   push:
@@ -19,6 +22,8 @@ jobs:
     steps:
       - uses: actions/configure-pages@v6
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v6
         with:
           python-version: 3.x
